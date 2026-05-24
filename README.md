@@ -40,7 +40,7 @@ Workflow Designer 是一个轻量级、思维导图风格的 **可视化工作�
 
 ```bash
 # 克隆仓库
-git clone https://github.com/YOUR_USERNAME/workflow-designer.git
+git clone https://github.com/Electricitysheep/workflow-designer.git
 cd workflow-designer
 
 # 安装依赖
