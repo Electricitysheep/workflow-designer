@@ -1,0 +1,85 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+  body {
+    margin: 0;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  }
+  body, .dark body {
+    @apply bg-gray-50 text-gray-900;
+  }
+  .dark body, body.dark {
+    @apply bg-gray-900 text-gray-100;
+  }
+  #root {
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+  }
+}
+
+/* React Flow overrides */
+.react-flow__node {
+  cursor: pointer;
+}
+.react-flow__node.selected .wf-node {
+  box-shadow: 0 0 0 2px #6366f1, 0 4px 12px rgba(99, 102, 241, 0.3);
+}
+.react-flow__edge-path {
+  stroke-width: 2;
+}
+.react-flow__edge.selected .react-flow__edge-path {
+  stroke: #6366f1;
+  stroke-width: 3;
+}
+.react-flow__handle {
+  width: 10px;
+  height: 10px;
+  border: 2px solid #fff;
+  background: #94a3b8;
+  transition: transform 0.15s;
+}
+.react-flow__handle:hover {
+  transform: scale(1.4);
+}
+.react-flow__attribution {
+  display: none !important;
+}
+
+/* Tab bar */
+.wf-tab-active {
+  @apply bg-white text-indigo-600 border-t-2 border-indigo-500;
+}
+.wf-tab-inactive {
+  @apply bg-gray-100 text-gray-500 hover:bg-gray-200;
+}
+
+/* Node base styles */
+.wf-node {
+  @apply rounded-xl shadow-md border border-gray-200 bg-white transition-shadow duration-200;
+  min-width: 160px;
+}
+.wf-node-header {
+  @apply flex items-center gap-2 px-3 py-2 rounded-t-xl text-white text-sm font-medium;
+}
+.wf-node-body {
+  @apply px-3 py-2 text-xs text-gray-600;
+}
+.wf-node-port-label {
+  @apply text-[10px] text-gray-400 px-1;
+}
+
+/* Drag preview */
+.drag-preview {
+  @apply px-4 py-2 rounded-lg bg-indigo-500 text-white text-sm shadow-lg;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { @apply bg-transparent; }
+::-webkit-scrollbar-thumb { @apply bg-gray-300 rounded-full hover:bg-gray-400; }
